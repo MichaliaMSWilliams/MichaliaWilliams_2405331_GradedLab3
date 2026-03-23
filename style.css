@@ -1,0 +1,153 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto Mono', monospace; /* Typewriter-style */
+    background-color: #fff;
+    color: #000;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.receipt-box {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.gender-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+} 
+
+/* Header */
+header {
+    grid-column: span 2;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Form Panel */
+.form-panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.form-panel h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Form Grid */
+#receiptform {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px 15px;
+    align-items: center;
+}
+
+#receiptform label {
+    font-weight: bold;
+}
+
+#receiptform input, #receiptform textarea {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#receiptform input:focus, #receiptform textarea:focus {
+    border-color: #000;
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+    outline: none;
+}
+
+textarea {
+    grid-column: span 2;
+}
+
+/* Form Actions */
+.form-actions {
+    grid-column: span 2;
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    background: #000;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #333;
+    transform: scale(1.05);
+}
+
+/* Preview Panel */
+.preview-panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.preview-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Receipt items */
+.receipt-item {
+    animation: fadeInUp 0.5s ease forwards;
+    margin-bottom: 10px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .receipt-box {
+        grid-template-columns: 1fr;
+    }
+
+    #receiptform {
+        grid-template-columns: 1fr;
+    }
+
+    textarea {
+        grid-column: span 1;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

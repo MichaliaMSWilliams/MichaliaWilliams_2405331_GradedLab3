@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Rent Receipt</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Typewriter-style Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <main class="receipt-box">
+        <header>
+            <h1>Rent Receipt</h1>
+            <p id="currentTime"></p>
+        </header>
+
+        <section class="form-panel">
+            <h1>Generate Rent Receipt</h1>
+            <form id="receiptform">
+                <label for="username">Tenant Name:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label>Gender:</label>
+                <div class="gender-group">
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                </div>
+            
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" maxlength="50" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address">
+
+                <label for="amount">Amount (JMD):</label>
+                <input type="number" id="amount" name="amount" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*">
+
+                <label for="paymentdate">Payment Date:</label>
+                <input type="date" id="paymentdate" name="paymentdate">
+
+                <label for="rentperiod">Rent Period:</label>
+                <input type="date" id="rentperiod" name="rentperiod">
+
+                <label for="to">To:</label>
+                <input type="date" id="to" name="to">
+
+                <label for="paymentmethod">Payment Method:</label>
+                <input type="text" id="paymentmethod" name="paymentmethod">
+
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes"></textarea>
+
+                <div class="form-actions">
+                    <button type="button" id="generateBtn">
+                        <span class="material-icons">receipt</span> Generate
+                    </button>
+                    <button type="button" id="printBtn">
+                        <span class="material-icons">print</span> Print
+                    </button>
+                    <button type="button" id="saveBtn">
+                        <span class="material-icons">save</span> Save
+                    </button>
+                    <button type="button" id="editBtn">
+                        <span class="material-icons">edit</span> Edit Last
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="preview-panel" aria-live="polite">
+            <div id="receiptCard" class="receipt-card"></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
